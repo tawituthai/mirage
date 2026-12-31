@@ -19,3 +19,8 @@ results/
 .DS_Store
 .vscode/
 .idea/
+
+# local only
+scenarios/power_sizing.py
+adcs-learn/
+docs/VizardLaunchCommand.txt
