@@ -34,3 +34,36 @@ def normalize(q):
         raise ValueError("Normalize quaternion of size nearly zero, or not an number")
 
     return q / n
+
+
+def ep_to_mrp(beta_BN):
+    """
+    Convert a unit Quaternion to Modified Rodrigues Parameters (MRP)
+
+    Input: unit quaternion, scalar first
+    Output: 3 numbers, always with length <= 1. The same rotation as the
+            input (e.g. beta_BN in, sigma_BN out), no units
+    Assumes: input is unit length; does not check it
+    Source: Schaub Eq. 3.134; sign flip select the short set, Eq. 3.139
+    """
+
+    if beta_BN[0] < 0:
+        beta_BN = -beta_BN
+    sigma_BN = beta_BN[1:] / (1 + beta_BN[0])
+    return sigma_BN
+
+
+def mrp_to_ep(sigma_BN):
+    """
+    Convert input MRP to unit Quaternion
+
+    Input: any MRP
+    Output: unit quaternion, scalar first. The same rotation as the
+            input (e.g. beta_BN in, sigma_BN out), no units
+    Assumes: Input is 3 element MRP; does not check it
+    Source: Schaub Eq. 3.135
+    """
+    sigma2 = sigma_BN @ sigma_BN
+    beta_0 = (1 - sigma2) / (1 + sigma2)
+    beta_i = (2 * sigma_BN) / (1 + sigma2)
+    return np.concatenate(([beta_0], beta_i))
