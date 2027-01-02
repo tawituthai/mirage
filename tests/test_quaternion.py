@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 from Basilisk.utilities import RigidBodyKinematics as rbk
 
-from algorithms.quaternion import ep_compose, normalize, ep_to_mrp, mrp_to_ep
+from algorithms.quaternion import ep_compose, ep_to_mrp, mrp_to_ep, normalize
 
 S = 1 / np.sqrt(2)  # cos(45 degree) = sin(45 degree)
 TOL = 1e-12  # allowed rounding error
