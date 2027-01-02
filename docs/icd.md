@@ -5,10 +5,10 @@ Rule: if a signal crosses a module boundary, it has a row here before it has cod
 
 | Item | Value |
 | --- | --- |
-| ICD version | v0 (Phase 0 / Lesson 1) |
-| Truth simulator | Basilisk 2.12.0 (pip wheel `bsk`) |
+| ICD version | v0.1 |
+| Truth simulator | Basilisk 2.12.2 (pip wheel `bsk`) |
 | Python | Python 3.14.4 |
-| Last updated | 2026-09-22 |
+| Last updated | 2027-01-02 |
 
 ---
 
@@ -44,7 +44,7 @@ Earth gravitational parameter `mu` in m^3/s^2 (from `simIncludeGravBody`).
 
 | Item | Value |
 | --- | --- |
-| Sim time base | int64 nanoseconds since sim start (Basilisk `CurrentNanos`) |
+| Sim time base | uint64 nanoseconds since sim start (Basilisk `CurrentNanos`). Python recorder `times()` returns int64 |
 | Calendar epoch | None yet. Added with `spiceInterface` in Lesson 3 |
 | FSW time | TBD. HIL target: GPS time delivered by GPS emulator |
 | Timestamp meaning | Every measurement carries the sim time at which it is VALID, not when delivered |
@@ -76,7 +76,7 @@ Earth gravitational parameter `mu` in m^3/s^2 (from `simIncludeGravBody`).
 ## 8. Open items
 
 - [ ] Define B axes relative to the 6U structure (which face is +Z)
-- [ ] Confirm FSW quaternion convention (Lesson 2)
+- [x] Confirm FSW quaternion convention (Lesson 2)
 - [ ] Add SPICE epoch and J2000 alignment of N (Lesson 3)
 - [ ] Replace mass properties with CAD values
 
@@ -85,3 +85,4 @@ Earth gravitational parameter `mu` in m^3/s^2 (from `simIncludeGravBody`).
 | Date | Version | Change |
 | --- | --- | --- |
 | 2026-09-22 | v0 | Initial: frames, conventions, Lesson 1 truth signals |
+| 2027-01-02 | v0.1 | Hill frame in use; quaternion order confirmed scalar first; Basilisk version and sim time type corrected |
