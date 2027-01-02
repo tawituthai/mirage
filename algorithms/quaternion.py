@@ -3,7 +3,7 @@ import numpy as np
 
 def ep_compose(beta_BN, beta_FB):
     """
-    Combine two rotaions, N to B then B to F, into one -- N to F.
+    Combine two rotations, N to B then B to F, into one -- N to F.
 
     Quaternions are scalar first, unit length, no units.
     Source: Schaub & Junkins, Eq. 3.97.
@@ -59,7 +59,7 @@ def mrp_to_ep(sigma_BN):
 
     Input: any MRP
     Output: unit quaternion, scalar first. The same rotation as the
-            input (e.g. beta_BN in, sigma_BN out), no units
+            input (e.g. sigma_BN in, beta_BN out), no units
     Assumes: Input is 3 element MRP; does not check it
     Source: Schaub Eq. 3.135
     """
