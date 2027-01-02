@@ -18,7 +18,7 @@ Rule: if a signal crosses a module boundary, it has a row here before it has cod
 | --- | --- | --- | --- |
 | N | Inertial | Basilisk inertial frame of the central body (Earth). Treated as ECI; J2000 alignment only once SPICE is added (Lesson 3) | In use |
 | B | Body | Fixed to the 6U hub. Origin at hub CoM for now. Axis-to-structure mapping TBD | In use, axes TBD |
-| H | Hill / LVLH | r-hat, (h x r)-hat, h-hat. Used for nadir pointing | Phase 5 |
+| H | Hill / LVLH | Rows of [HN]: radial r-hat, along-track (h x r)-hat, cross-track h-hat. Built by `algorithms/frames.py` | In use |
 | S_x | Sensor frames | One per sensor; mounting DCM [S B] | Phase 2 |
 
 ## 2. Attitude conventions
@@ -27,7 +27,7 @@ Rule: if a signal crosses a module boundary, it has a row here before it has cod
 | --- | --- | --- |
 | Attitude of B relative to N | MRP `sigma_BN` | Quaternion `q_BN` |
 | MRP shadow set | Switched when norm(sigma) > 1 (plots jump; expected) | n/a |
-| Quaternion order | Euler parameters [b0, b1, b2, b3], scalar first | Scalar first (TBD: confirm in Lesson 2) |
+| 2027-01-02 | v0.1 | Hill frame in use; quaternion order confirmed scalar first |
 | DCM | `[BN]` maps N-frame components to B-frame: v_B = [BN] v_N | Same |
 | Body rate | `omega_BN_B`: rate of B relative to N, expressed in B, rad/s | Same |
 | Sign check | Known-rotation test in `tests/` (Lesson 2) | Same test |
