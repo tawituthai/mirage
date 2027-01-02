@@ -27,7 +27,7 @@ Rule: if a signal crosses a module boundary, it has a row here before it has cod
 | --- | --- | --- |
 | Attitude of B relative to N | MRP `sigma_BN` | Quaternion `q_BN` |
 | MRP shadow set | Switched when norm(sigma) > 1 (plots jump; expected) | n/a |
-| 2027-01-02 | v0.1 | Hill frame in use; quaternion order confirmed scalar first |
+| Quaternion order | Euler parameters [b0, b1, b2, b3], scalar first | Scalar first |
 | DCM | `[BN]` maps N-frame components to B-frame: v_B = [BN] v_N | Same |
 | Body rate | `omega_BN_B`: rate of B relative to N, expressed in B, rad/s | Same |
 | Sign check | Known-rotation test in `tests/` (Lesson 2) | Same test |
